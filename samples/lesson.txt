@@ -1,0 +1,4 @@
+group session within 12 ticks { spawn cue = prompt(); spawn data = observe(); await cue, data }
+cleanup cue within 4 ticks { release board }
+on LateObservation { preserve data }
+independent annotation = collect_note()

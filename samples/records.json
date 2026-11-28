@@ -1,0 +1,95 @@
+{
+  "timing": {
+    "deadline_tie": "reply_then_timeout",
+    "cleanup_limit": 4
+  },
+  "scenarios": [
+    {
+      "id": "R1",
+      "ticks": [
+        [
+          3,
+          "start",
+          "cue"
+        ],
+        [
+          11,
+          "fail",
+          "data"
+        ],
+        [
+          12,
+          "reply",
+          "cue"
+        ],
+        [
+          12,
+          "deadline",
+          "session"
+        ],
+        [
+          13,
+          "release_sent",
+          "board"
+        ],
+        [
+          18,
+          "release_ack",
+          "board"
+        ],
+        [
+          19,
+          "note",
+          "annotation"
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "ticks": [
+        [
+          12,
+          "reply",
+          "cue"
+        ],
+        [
+          12,
+          "reply",
+          "data"
+        ],
+        [
+          12,
+          "deadline",
+          "session"
+        ]
+      ]
+    }
+  ],
+  "records": [
+    [
+      "R1",
+      "data",
+      "previously_reviewed"
+    ]
+  ],
+  "previous_records": [
+    {
+      "id": "R0",
+      "annotation": "annot-1",
+      "completed": true
+    }
+  ],
+  "retries": [
+    {
+      "op": "new_attempt",
+      "from": "R1",
+      "id": "R3"
+    },
+    {
+      "op": "late_reply",
+      "for": "R1",
+      "kind": "release_ack",
+      "tick": 18
+    }
+  ]
+}
